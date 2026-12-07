@@ -1,0 +1,52 @@
+@host = http://localhost:5231
+
+### Criar categoria
+POST {{host}}/api/categorias
+Content-Type: application/json
+
+{
+  "nome": "Eletrônicos",
+  "descricao": "Aparelhos e acessórios eletrônicos"
+}
+
+### Listar produtos
+GET {{host}}/api/produtos
+
+### Buscar produto por id
+GET {{host}}/api/produtos/1
+
+### Criar produto
+POST {{host}}/api/produtos
+Content-Type: application/json
+
+{
+  "nome": "Mouse sem fio",
+  "preco": 89.90,
+  "quantidade": 15,
+  "categoriaId": 1
+}
+
+### Atualizar produto
+PUT {{host}}/api/produtos/1
+Content-Type: application/json
+
+{
+  "nome": "Mouse sem fio Logitech",
+  "preco": 99.90,
+  "quantidade": 20,
+  "categoriaId": 1
+}
+
+### Excluir produto
+DELETE {{host}}/api/produtos/1
+
+### Regra: preco negativo (400)
+POST {{host}}/api/produtos
+Content-Type: application/json
+
+{
+  "nome": "Teste",
+  "preco": -5,
+  "quantidade": 1,
+  "categoriaId": 1
+}

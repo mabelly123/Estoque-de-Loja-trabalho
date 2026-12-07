@@ -1,0 +1,16 @@
+@model LojaEstoque.Web.Models.CategoriaViewModel
+@{
+    ViewData["Title"] = "Nova Categoria";
+}
+
+<h2>Nova Categoria</h2>
+
+<form asp-action="Create" method="post" class="col-md-6">
+    <partial name="_Form" model="Model" />
+    <button type="submit" class="btn btn-success">Salvar</button>
+    <a asp-action="Index" class="btn btn-secondary">Voltar</a>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
